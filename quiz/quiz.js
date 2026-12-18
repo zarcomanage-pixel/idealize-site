@@ -92,6 +92,9 @@
   var params = new URLSearchParams(location.search);
   var src = (params.get("src") || "").toLowerCase();
   if (!/^[a-z0-9-]{1,24}$/.test(src)) src = "";
+  // App Store campaign per bio, so App Store Connect can tell Instagram installs from TikTok ones.
+  var CT = src === "ig" ? "quiz-ig" : src === "tiktok" ? "quiz-tt" : "quiz";
+  STORE = STORE.replace("ct=quiz", "ct=" + CT);
   var tt = /musical_ly|BytedanceWebview|TikTok|Bytedance/i.test(navigator.userAgent || "");
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -100,7 +103,7 @@
   var LIVE = /(^|\.)idealizepalace\.com$/i.test(location.hostname);
   var id = "web-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
   function ev(name, extra) {
-    var p = { $process_person_profile: false, $geoip_disable: true, page: "quiz", ct: "quiz", src: src || "none", in_tiktok: tt, $current_url: location.origin + location.pathname };
+    var p = { $process_person_profile: false, $geoip_disable: true, page: "quiz", ct: CT, src: src || "none", in_tiktok: tt, $current_url: location.origin + location.pathname };
     for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) p[k] = extra[k];
     if (!LIVE) { (window.__quizEvents = window.__quizEvents || []).push({ event: name, properties: p }); return; } // local previews never send
     try {
