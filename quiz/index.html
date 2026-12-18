@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>What kind of overwhelmed is your brain? · Idealize</title>
+<meta name="description" content="A free 1-minute quiz. Six everyday moments, four kinds of busy brain. Just for fun.">
+<link rel="canonical" href="https://idealizepalace.com/quiz/">
+<meta name="theme-color" content="#DCEBF8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Idealize">
+<meta property="og:url" content="https://idealizepalace.com/quiz/">
+<meta property="og:title" content="What kind of overwhelmed is your brain?">
+<meta property="og:description" content="A free 1-minute quiz. Six everyday moments, four kinds of busy brain. Just for fun.">
+<meta property="og:image" content="https://idealizepalace.com/quiz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bubbles, the Idealize mascot, next to the words: What kind of overwhelmed is your brain?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/quiz/quiz.css?v=1">
+<script>if (/musical_ly|BytedanceWebview|TikTok|Bytedance/i.test(navigator.userAgent || "")) document.documentElement.classList.add("intt");</script>
+</head>
+<body>
+<div class="ptr">To download: tap ··· then Open in browser ↗</div>
+<main>
+
+  <section class="screen start" id="s-start" aria-labelledby="start-title">
+    <a class="brand" href="/"><img src="/assets/img/icon-192.png" alt="" width="28" height="28">Idealize</a>
+    <div class="bub float" id="start-bub" aria-hidden="true"></div>
+    <p class="eyebrow">Free quiz · 1 minute</p>
+    <h1 id="start-title" tabindex="-1">What kind of overwhelmed is your brain?</h1>
+    <p class="sub">Six moments you've probably had this week. Pick what you'd actually do.</p>
+    <p class="kinds-label">You'll get one of four:</p>
+    <ul class="kinds">
+      <li>The Launch Pad</li>
+      <li>The Tab Collector</li>
+      <li>The Night Shift</li>
+      <li>The Vanishing Act</li>
+    </ul>
+    <button class="btn" id="start" type="button">Start the quiz</button>
+    <p class="fine">Just for fun. Not a test or a diagnosis.</p>
+    <noscript><p class="fine">The quiz needs JavaScript turned on. You can still find Idealize on the <a href="https://apps.apple.com/app/apple-store/id6819672437?pt=129569890&amp;ct=quiz&amp;mt=8">App Store</a>.</p></noscript>
+  </section>
+
+  <section class="screen question" id="s-q" aria-labelledby="q-title" hidden>
+    <div class="qbar">
+      <button class="back" id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+      <span class="count" id="count">1 of 6</span>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <h2 id="q-title" tabindex="-1"></h2>
+    <div class="answers" id="answers" role="group" aria-labelledby="q-title"></div>
+  </section>
+
+  <section class="screen result" id="s-r" aria-labelledby="r-title" hidden>
+    <div class="friend" id="friend" hidden>
+      <p>Which one are you?</p>
+      <button class="btn small" id="friend-start" type="button">Take the 1-minute quiz</button>
+    </div>
+
+    <div class="rcard" id="rcard">
+      <div class="bub float" id="r-bub" aria-hidden="true"></div>
+      <p class="eyebrow" id="r-eyebrow">Your brain is</p>
+      <h1 id="r-title" tabindex="-1"></h1>
+      <p class="tagline" id="r-tag"></p>
+      <button class="share" id="share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share my result</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <p class="seen" id="r-seen"></p>
+
+    <div class="card tricks">
+      <h2>Two small tricks</h2>
+      <p class="note">No app needed. Try one today.</p>
+      <ol id="r-tricks"></ol>
+    </div>
+
+    <div class="card app">
+      <h2>Where Idealize comes in</h2>
+      <div class="app-row">
+        <p id="r-app"></p>
+        <img src="/quiz/sayit.jpg" width="402" height="700" loading="lazy" alt="The Idealize home screen: a glass bubble you hold to talk, under the words What's on your mind?">
+      </div>
+      <div class="listing">
+        <img src="/assets/img/icon-192.png" alt="" width="48" height="48">
+        <div><b>Idealize: ADHD Brain Dump</b><span>iPhone, iPad and Mac</span></div>
+      </div>
+      <a class="badge" id="get" href="https://apps.apple.com/app/apple-store/id6819672437?pt=129569890&amp;ct=quiz&amp;mt=8">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c.02 2.5 2.2 3.33 2.23 3.34-.02.06-.35 1.19-1.15 2.36-.69 1.01-1.41 2.02-2.55 2.04-1.11.02-1.47-.66-2.75-.66-1.27 0-1.67.64-2.73.68-1.1.04-1.94-1.09-2.64-2.1-1.43-2.07-2.53-5.85-1.06-8.4.73-1.27 2.04-2.07 3.46-2.09 1.08-.02 2.1.73 2.76.73.66 0 1.9-.9 3.2-.77.55.02 2.08.22 3.06 1.66-.08.05-1.83 1.07-1.83 3.2ZM14.27 4.46c.58-.71.98-1.69.87-2.67-.84.03-1.86.56-2.46 1.27-.54.62-1.01 1.62-.88 2.58.94.07 1.89-.48 2.47-1.18Z"/></svg>
+        <div><small>Download on the</small><strong>App Store</strong></div>
+      </a>
+      <div class="facts"><span>Free to download</span><span>7-day free trial on the yearly plan</span></div>
+    </div>
+
+    <button class="again" id="again" type="button">Take the quiz again</button>
+    <p class="fine">Just for fun. Not a test or a diagnosis.</p>
+
+    <nav class="others" aria-label="The other results">
+      <p>The other kinds</p>
+      <div id="others"></div>
+    </nav>
+  </section>
+
+  <footer><a href="/privacy/">Privacy</a> · <a href="/">idealizepalace.com</a></footer>
+</main>
+<script src="/quiz/bubbles.js?v=1"></script>
+<script src="/quiz/quiz.js?v=1"></script>
+</body>
+</html>
