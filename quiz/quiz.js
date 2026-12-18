@@ -92,8 +92,8 @@
   var params = new URLSearchParams(location.search);
   var src = (params.get("src") || "").toLowerCase();
   if (!/^[a-z0-9-]{1,24}$/.test(src)) src = "";
-  // App Store campaign per bio, so App Store Connect can tell Instagram installs from TikTok ones.
-  var CT = src === "ig" ? "quiz-ig" : src === "tiktok" ? "quiz-tt" : "quiz";
+  // App Store campaign per source, so App Store Connect can tell Instagram bio, TikTok bio and Comment QUIZ DMs apart.
+  var CT = src === "ig" ? "quiz-ig" : src === "tiktok" ? "quiz-tt" : src === "dm" ? "quiz-dm" : "quiz";
   STORE = STORE.replace("ct=quiz", "ct=" + CT);
   var tt = /musical_ly|BytedanceWebview|TikTok|Bytedance/i.test(navigator.userAgent || "");
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
