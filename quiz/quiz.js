@@ -2,7 +2,7 @@
    sorted the way the app's Today screen does it (Now, After this, Moved to tomorrow, Start with me).
    Just for fun, no scores, nothing leaves the page except anonymous counts.
    URL: ?r=<type> opens a result. &m=<counts> keeps the brain mix, &d=<things> keeps the sorted list
-   (so TikTok's "Open in browser" lands on the same page). ?src=ig|tiktok|dm|share is kept everywhere. */
+   (so TikTok's "Open in browser" lands on the same page). ?src=ig|tiktok|mia|yt|dm|share is kept everywhere. */
 (function () {
   "use strict";
 
@@ -141,7 +141,7 @@
   var src = (params.get("src") || "").toLowerCase();
   if (!/^[a-z0-9-]{1,24}$/.test(src)) src = "";
   // App Store campaign per source, so App Store Connect can tell Instagram bio, TikTok bio, Mia's link page and Comment QUIZ DMs apart.
-  var CT = src === "ig" ? "quiz-ig" : src === "tiktok" ? "quiz-tt" : src === "dm" ? "quiz-dm" : src === "mia" ? "quiz-mia" : "quiz";
+  var CT = src === "ig" ? "quiz-ig" : src === "tiktok" ? "quiz-tt" : src === "dm" ? "quiz-dm" : src === "mia" ? "quiz-mia" : src === "yt" ? "quiz-yt" : "quiz";
   STORE = STORE.replace("ct=quiz", "ct=" + CT);
   var tt = /musical_ly|BytedanceWebview|TikTok|Bytedance/i.test(navigator.userAgent || "");
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
