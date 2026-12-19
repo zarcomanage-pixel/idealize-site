@@ -8,7 +8,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>What kind of overwhelmed is your brain? · Idealize</title>
-<meta name="description" content="A free 1-minute quiz. Six everyday moments, four kinds of busy brain. Just for fun.">
+<meta name="description" content="A free 1-minute quiz. Six everyday moments, four kinds of busy brain, and what's on your mind sorted into one tiny first step. Just for fun.">
 <link rel="canonical" href="https://idealizepalace.com/quiz/">
 <meta name="theme-color" content="#DCEBF8">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/quiz/quiz.css?v=1">
+<link rel="stylesheet" href="/quiz/quiz.css?v=2">
 <script>if (/musical_ly|BytedanceWebview|TikTok|Bytedance/i.test(navigator.userAgent || "")) document.documentElement.classList.add("intt");</script>
 </head>
 <body>
@@ -39,7 +39,7 @@
     <div class="bub float" id="start-bub" aria-hidden="true"></div>
     <p class="eyebrow">Free quiz · 1 minute</p>
     <h1 id="start-title" tabindex="-1">What kind of overwhelmed is your brain?</h1>
-    <p class="sub">Six moments you've probably had this week. Pick what you'd actually do.</p>
+    <p class="sub">Six moments you've probably had this week. Then tap what's on your mind, and we'll sort it into one tiny first step.</p>
     <p class="kinds-label">You'll get one of four:</p>
     <ul class="kinds">
       <li>The Launch Pad</li>
@@ -48,18 +48,46 @@
       <li>The Vanishing Act</li>
     </ul>
     <button class="btn" id="start" type="button">Start the quiz</button>
-    <p class="fine">Just for fun. Not a test or a diagnosis.</p>
+    <p class="fine">No sign-up. Just for fun, not a test or a diagnosis.</p>
     <noscript><p class="fine">The quiz needs JavaScript turned on. You can still find Idealize on the <a href="https://apps.apple.com/app/apple-store/id6819672437?pt=129569890&amp;ct=quiz&amp;mt=8">App Store</a>.</p></noscript>
   </section>
 
   <section class="screen question" id="s-q" aria-labelledby="q-title" hidden>
     <div class="qbar">
       <button class="back" id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
-      <span class="count" id="count">1 of 6</span>
+      <span class="count" id="count">1 of 7</span>
     </div>
     <div class="progress" aria-hidden="true"><i id="bar"></i></div>
     <h2 id="q-title" tabindex="-1"></h2>
     <div class="answers" id="answers" role="group" aria-labelledby="q-title"></div>
+  </section>
+
+  <section class="screen dump" id="s-dump" aria-labelledby="d-title" hidden>
+    <div class="qbar">
+      <button class="back" id="d-back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+      <span class="count">7 of 7</span>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="d-bar"></i></div>
+    <p class="eyebrow">Last one</p>
+    <h2 id="d-title" tabindex="-1">What's sitting in your head right now?</h2>
+    <p class="hint">Tap everything that's on your mind. We'll sort it the way the Idealize app does.</p>
+    <div class="chips" id="chips" role="group" aria-labelledby="d-title"></div>
+    <form class="own" id="own" autocomplete="off">
+      <label class="sr" for="own-in">Add something of your own</label>
+      <input id="own-in" type="text" maxlength="40" placeholder="Something else? Type it here" enterkeyhint="done">
+      <button type="submit" id="own-add">Add</button>
+    </form>
+    <div class="dock">
+      <button class="btn" id="sort" type="button" disabled>Tap at least one</button>
+      <button class="skip" id="skip" type="button">Skip, just show my result</button>
+    </div>
+  </section>
+
+  <section class="screen sorting" id="s-sort" hidden>
+    <div class="orb-wrap" id="orb-wrap" aria-hidden="true">
+      <div class="orb"><span class="glint"></span><span class="spark">✦</span></div>
+    </div>
+    <p class="sort-line" id="sort-line" role="status" aria-live="polite">Sorting your head…</p>
   </section>
 
   <section class="screen result" id="s-r" aria-labelledby="r-title" hidden>
@@ -73,20 +101,61 @@
       <p class="eyebrow" id="r-eyebrow">Your brain is</p>
       <h1 id="r-title" tabindex="-1"></h1>
       <p class="tagline" id="r-tag"></p>
-      <button class="share" id="share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share my result</button>
+      <div class="mix" id="mix" hidden></div>
+      <div class="share-row">
+        <button class="share" id="story" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8v6m-3-3h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Post to story</button>
+        <button class="share" id="share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Send to a friend</button>
+      </div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </div>
 
-    <p class="seen" id="r-seen"></p>
+    <section class="demo" id="demo" aria-labelledby="demo-title" hidden>
+      <div class="say"><div class="mini-bub" id="mini-bub" aria-hidden="true"></div><p id="demo-say"></p></div>
+      <div class="phone">
+        <div class="ph-top"><span class="ph-day" id="ph-day">Today</span><span class="ph-count" id="ph-count"></span></div>
+        <h2 id="demo-title">Just one thing first.</h2>
 
-    <div class="card tricks">
-      <h2>Two small tricks</h2>
-      <p class="note">No app needed. Try one today.</p>
-      <ol id="r-tricks"></ol>
-    </div>
+        <div class="nowcard" id="nowcard">
+          <div class="now-view" id="now-view">
+            <span class="lbl">Now</span>
+            <b class="now-t" id="now-t"></b>
+            <span class="now-s" id="now-s"></span>
+            <div class="now-btns">
+              <button class="go" id="go" type="button">Start with me</button>
+              <button class="swap" id="swap" type="button">Swap</button>
+            </div>
+          </div>
+          <div class="focus" id="focus" hidden>
+            <span class="lbl">We're doing this together</span>
+            <b class="focus-t" id="focus-t"></b>
+            <span class="focus-s" id="focus-s"></span>
+            <div class="ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="fill" id="ring-fill"/></svg>
+              <span class="ring-n" id="ring-n">2:00</span>
+            </div>
+            <p class="sr" id="focus-live" aria-live="polite"></p>
+            <div class="now-btns">
+              <button class="go" id="done" type="button">Done</button>
+              <button class="swap" id="stop" type="button">Stop</button>
+            </div>
+          </div>
+          <div class="won" id="won" hidden>
+            <div class="won-bub" id="won-bub" aria-hidden="true"></div>
+            <b id="won-t">One thing out of your head.</b>
+            <span id="won-s">That's how it feels every day with Idealize.</span>
+            <a class="go won-get" id="won-get" href="https://apps.apple.com/app/apple-store/id6819672437?pt=129569890&amp;ct=quiz&amp;mt=8">Do the rest in Idealize</a>
+            <small class="won-fine">Free to download · 7-day free trial on the yearly plan</small>
+          </div>
+        </div>
 
-    <div class="card app">
-      <h2>Where Idealize comes in</h2>
+        <div class="after" id="after" hidden><span class="lbl">After this</span><b id="after-t"></b><span id="after-s"></span></div>
+        <div class="moved" id="moved" hidden><p>Moved to tomorrow for you</p><span id="moved-l"></span></div>
+      </div>
+      <p class="demo-note">Made from your taps. In the app you just hold the bubble and say it all, messy is fine.</p>
+    </section>
+
+    <div class="card app" id="app-card">
+      <h2 id="app-h">Where Idealize comes in</h2>
       <div class="app-row">
         <p id="r-app"></p>
         <img src="/quiz/sayit.jpg" width="402" height="700" loading="lazy" alt="The Idealize home screen: a glass bubble you hold to talk, under the words What's on your mind?">
@@ -102,6 +171,14 @@
       <div class="facts"><span>Free to download</span><span>7-day free trial on the yearly plan</span></div>
     </div>
 
+    <p class="seen" id="r-seen"></p>
+
+    <div class="card tricks" id="tricks">
+      <h2>Two small tricks</h2>
+      <p class="note">No app needed. Try one today.</p>
+      <ol id="r-tricks"></ol>
+    </div>
+
     <button class="again" id="again" type="button">Take the quiz again</button>
     <p class="fine">Just for fun. Not a test or a diagnosis.</p>
 
@@ -113,7 +190,23 @@
 
   <footer><a href="/privacy/">Privacy</a> · <a href="/">idealizepalace.com</a></footer>
 </main>
+
+<a class="sticky" id="sticky" href="https://apps.apple.com/app/apple-store/id6819672437?pt=129569890&amp;ct=quiz&amp;mt=8" aria-hidden="true" tabindex="-1">
+  <img src="/assets/img/icon-192.png" alt="" width="40" height="40">
+  <span><b>Idealize</b><small>Free · 7-day trial on yearly</small></span>
+  <em>Get</em>
+</a>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" hidden>
+  <div class="sheet-in">
+    <p class="sheet-t" id="sheet-t">Press and hold the picture to save it</p>
+    <img id="sheet-img" alt="Your quiz result, sized for a story">
+    <p class="sheet-s">Then post it to your story and tag a friend who's the same.</p>
+    <button class="btn" id="sheet-close" type="button">Done</button>
+  </div>
+</div>
+
 <script src="/quiz/bubbles.js?v=1"></script>
-<script src="/quiz/quiz.js?v=1"></script>
+<script src="/quiz/quiz.js?v=2"></script>
 </body>
 </html>

@@ -69,6 +69,13 @@
   .ptr { display: none; position: fixed; top: 10px; right: 12px; z-index: 9; background: var(--ink); color: #fff; font-size: 14px; font-weight: 800; padding: 9px 14px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
   .intt .ptr { display: block; }
   .intt body { padding-top: 74px; }
+
+  .quiz { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 12px 14px 12px 10px; border-radius: 20px; background: #fff; border: 1.5px solid var(--line); color: var(--ink); text-decoration: none; text-align: left; box-shadow: 0 8px 24px -14px rgba(31,58,82,.35); }
+  .quiz img { width: 46px; height: auto; flex: none; }
+  .quiz span { flex: 1; min-width: 0; }
+  .quiz small { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #2F6FAE; }
+  .quiz b { display: block; font-size: 17px; font-weight: 800; line-height: 1.25; margin-top: 1px; }
+  .quiz em { font-style: normal; flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #2F5D46; color: #fff; font-size: 18px; font-weight: 800; }
 </style>
 <script>if (/musical_ly|BytedanceWebview|TikTok|Bytedance/i.test(navigator.userAgent || "")) document.documentElement.classList.add("intt");</script>
 </head>
@@ -78,6 +85,12 @@
   <img class="icon" src="/assets/img/icon-192.png" alt="Idealize app icon">
   <h1>Idealize</h1>
   <p class="sub">Say everything on your mind. It sorts it and gives you one tiny first step.</p>
+
+  <a class="quiz" id="quiz" href="/quiz/?src=tiktok">
+    <img src="/assets/img/bubbles-curious.png" alt="" width="330" height="420">
+    <span><small>Free quiz · 1 minute</small><b>What kind of overwhelmed is your brain?</b></span>
+    <em aria-hidden="true">→</em>
+  </a>
 
   <div class="card">
     <div class="listing">
@@ -126,6 +139,8 @@
     }
     ev("link_page_view");
     get.addEventListener("click", function () { ev("link_download_tap"); });
+    var quiz = document.getElementById("quiz");
+    if (quiz) quiz.addEventListener("click", function () { ev("link_quiz_tap"); });
     function done() { copy.textContent = "Copied ✓"; copy.classList.add("done"); hint.style.display = "block"; hint.innerHTML = "Now open the <b>App Store</b>, tap Search and paste"; }
     function fallback() {
       var t = document.createElement("textarea"); t.value = "Idealize ADHD"; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
