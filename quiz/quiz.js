@@ -20,7 +20,6 @@
         "Set a 2-minute timer and tell yourself you can stop when it rings. Most days you won't."
       ],
       app: "Hold the bubble and say the thing you keep putting off. Idealize hands you one tiny first step, small enough to actually start.",
-      say: "Here's your first step. It's tiny on purpose.",
       share: "I'm The Launch Pad: all fuel, just waiting for the countdown."
     },
     tabs: {
@@ -32,7 +31,6 @@
         "When a new idea pops up mid-task, park it on a “later” note instead of opening it now."
       ],
       app: "Hold the bubble and empty every tab in your head at once. Idealize sorts it into one list, most urgent first, so you can close a few.",
-      say: "I closed a few tabs for you. Just this one is open.",
       share: "I'm The Tab Collector: every idea gets a tab, none of them get closed."
     },
     nightshift: {
@@ -44,7 +42,6 @@
         "Give worries a time slot, like 10 minutes at 6 pm. At 2 am, tell them they're booked for tomorrow."
       ],
       app: "At 2 am, hold the bubble and say it all, or type it. Idealize sorts it and keeps it for the morning, so your head can stop holding it.",
-      say: "It's all saved. Your head can clock off now.",
       share: "I'm The Night Shift: my brain clocks in when the lights go off."
     },
     vanishing: {
@@ -56,7 +53,6 @@
         "Put things where you'll trip over them. The parcel to post goes on top of your shoes."
       ],
       app: "The second a thought shows up, hold the bubble and say it. Idealize keeps it safe and reminds you when it's time.",
-      say: "Got all of it. Nothing gets lost now.",
       share: "I'm The Vanishing Act: now you see it, now you don't."
     }
   };
@@ -177,12 +173,10 @@
 
   if (window.Bubbles) {
     $("start-bub").innerHTML = window.Bubbles("welcome");
-    $("mini-bub").innerHTML = window.Bubbles("welcome");
     $("won-bub").innerHTML = window.Bubbles("eureka");
   }
   $("get").href = STORE;
   $("sticky").href = STORE;
-  $("won-get").href = STORE;
 
   function setURL(type) {
     var q = [];
@@ -412,7 +406,6 @@
     stopTimer();
     if (!list.length) { demo.hidden = true; return; }
     demo.hidden = false;
-    $("demo-say").textContent = TYPES[type].say;
     var day = "";
     try { day = new Date().toLocaleDateString("en-GB", { weekday: "long" }); } catch (e) {}
     $("ph-day").textContent = (day ? day + " · " : "") + "Today";
@@ -481,10 +474,9 @@
     $("focus").hidden = true;
     $("won").hidden = false;
     $("won-t").textContent = how === "time" ? "Time's up. You started, that counts." : "Done. One thing out of your head.";
-    $("won-s").textContent = list.length > 1 ? "Next up: " + list[1].t + ". In the app it goes like this all day, for everything you say." : "In the app it goes like this all day, for everything you say.";
-    $("demo-say").textContent = "See? Tiny steps. Now imagine it for your whole head.";
-    var card = $("app-card");
-    card.classList.remove("glow"); void card.offsetWidth; card.classList.add("glow");
+    $("won-s").textContent = list.length > 1 ? "Next up: " + list[1].t + "." : "";
+    var badge = $("get");
+    badge.classList.remove("glow"); void badge.offsetWidth; badge.classList.add("glow");
   }
 
   function showResult(type, via) {
@@ -503,17 +495,18 @@
     drawMix(mine ? mixCounts : null);
     drawDemo(type);
 
-    // With their own list sorted above it, the app card says "now do it for real". Without one it explains the app.
-    var appCard = $("app-card"), hasList = !$("demo").hidden;
-    appCard.classList.remove("glow");
+    // One app block: their own list drawn like the app when they tapped some, otherwise the app's home screen.
+    var hasList = !$("demo").hidden;
+    $("get").classList.remove("glow");
+    $("sayit").hidden = hasList;
     if (hasList) {
-      $("app-h").textContent = "Now do it with your whole head";
-      $("r-app").textContent = "Hold the bubble and ramble for a minute. Idealize splits it up, puts first things first, gives each one a tiny first step and reminds you when it's time.";
-      $("demo").after(appCard);
+      $("appsec-h").textContent = "Here's your list in Idealize";
+      $("appsec-sub").textContent = "One thing first, with a tiny first step. The rest can wait.";
+      $("pitch").textContent = "In the app you don't tap anything. Hold the bubble, say what's on your mind, and Idealize sorts it like this.";
     } else {
-      $("app-h").textContent = "Where Idealize comes in";
-      $("r-app").textContent = T.app;
-      $("tricks").after(appCard);
+      $("appsec-h").textContent = "Where Idealize comes in";
+      $("appsec-sub").textContent = T.app;
+      $("pitch").textContent = "";
     }
 
     var ol = $("r-tricks");
@@ -693,7 +686,6 @@
 
   $("get").addEventListener("click", function () { ev("quiz_store_tap", { type: current, place: "card", things: list.length }); });
   $("sticky").addEventListener("click", function () { ev("quiz_store_tap", { type: current, place: "sticky", things: list.length }); });
-  $("won-get").addEventListener("click", function () { ev("quiz_store_tap", { type: current, place: "won", things: list.length }); });
   $("start").addEventListener("click", function () { start("start"); });
   $("again").addEventListener("click", function () { start(runs > 0 ? "retake" : "result"); });
   $("friend-start").addEventListener("click", function () { start("shared"); });

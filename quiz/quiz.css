@@ -101,9 +101,9 @@ h1:focus, h2:focus { outline: none; }
 .t-vanishing .rcard .eyebrow { color: #2F5D46; }
 .t-nightshift .rcard { color: #fff; background: radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 84% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 70% 34%, #dCEBF8 50%, transparent 51%), radial-gradient(1px 1px at 24% 52%, #DCEBF8 50%, transparent 51%), radial-gradient(1.5px 1.5px at 90% 60%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 8% 78%, #fff 50%, transparent 51%), linear-gradient(180deg, #24476E, #10243A); }
 .t-nightshift .rcard .eyebrow { color: #A9D2F7; }
-.t-nightshift .rcard .tagline, .t-nightshift .status { color: #D6E5F3; }
+.t-nightshift .rcard .tagline { color: #D6E5F3; }
 
-.seen { margin: 22px 4px 0; font-size: 19px; line-height: 1.5; color: var(--ink); }
+.seen { margin: 20px 4px 0; font-size: 18px; line-height: 1.5; color: var(--ink); }
 
 .card { margin-top: 18px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 8px 28px rgba(31,58,82,.06); }
 .card h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.01em; }
@@ -112,19 +112,10 @@ h1:focus, h2:focus { outline: none; }
 .tricks li { counter-increment: t; position: relative; padding: 2px 0 0 44px; min-height: 32px; font-size: 17px; }
 .tricks li::before { content: counter(t); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #EAF2FA; color: var(--ink); font-weight: 800; font-size: 16px; }
 
-.app-row { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
-.app-row p { margin: 0; flex: 1; font-size: 17px; }
-.app-row img { width: 124px; flex: none; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 10px 24px -14px rgba(31,58,82,.5); }
-.listing { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-.listing img { width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--line); flex: none; }
-.listing b { display: block; font-size: 16px; font-weight: 800; line-height: 1.25; }
-.listing span { display: block; color: var(--ink-2); font-size: 13px; margin-top: 1px; }
 .badge { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; min-height: 58px; border-radius: 14px; background: #000; color: #fff; text-decoration: none; }
 .badge svg { width: 26px; height: 26px; fill: #fff; }
 .badge small { display: block; font: 500 11px/1.1 -apple-system, system-ui, sans-serif; letter-spacing: .02em; }
 .badge strong { display: block; font: 600 21px/1.1 -apple-system, system-ui, sans-serif; letter-spacing: -.01em; }
-.facts { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; color: var(--ink-2); font-size: 13px; }
-.facts span::before { content: "✓ "; color: #3F7A5C; }
 
 .again { display: block; width: 100%; min-height: 54px; margin-top: 22px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 17px; font-weight: 800; color: var(--ink); cursor: pointer; }
 .others { margin-top: 26px; text-align: center; }
@@ -198,11 +189,7 @@ h1:focus, h2:focus { outline: none; }
 .share-row .share { margin-top: 0; }
 
 /* The Today preview, drawn like the app */
-.demo { margin-top: 22px; }
-.say { display: flex; align-items: center; gap: 10px; margin: 0 4px 10px; }
-.mini-bub { width: 54px; flex: none; }
-.mini-bub svg, .won-bub svg { display: block; width: 100%; height: auto; overflow: visible; }
-.say p { margin: 0; padding: 10px 14px; background: #fff; border-radius: 18px 18px 18px 6px; font-size: 16px; font-weight: 800; box-shadow: 0 6px 18px -10px rgba(31,58,82,.35); }
+.won-bub svg { display: block; width: 100%; height: auto; overflow: visible; }
 .phone {
   padding: 22px 16px 18px; border-radius: 34px; border: 8px solid #1B2530;
   background: linear-gradient(180deg, #EEF5FC 0%, #E6EFF8 60%, #F4EADF 100%);
@@ -211,7 +198,7 @@ h1:focus, h2:focus { outline: none; }
 .ph-top { display: flex; align-items: center; justify-content: space-between; }
 .ph-day { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
 .ph-count { font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.85); border: 1px solid var(--line); }
-.phone h2 { margin: 8px 0 14px; font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+.phone h3 { margin: 8px 0 14px; font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
 .lbl { display: block; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
 .nowcard { padding: 16px; border-radius: 22px; background: #fff; border: 1px solid #DDE7F1; box-shadow: 0 12px 30px -18px rgba(31,58,82,.45); }
 .nowcard.bump { animation: bump .35s ease; }
@@ -227,7 +214,6 @@ h1:focus, h2:focus { outline: none; }
 .moved { margin-top: 10px; padding: 12px 16px; border-radius: 18px; background: rgba(255,255,255,.75); border: 1px solid var(--line); }
 .moved p { margin: 0; font-size: 13px; font-weight: 800; }
 .moved span { display: block; margin-top: 3px; font-size: 13px; color: var(--ink-2); }
-.demo-note { margin: 10px 6px 0; text-align: center; font-size: 14px; color: var(--ink-2); }
 
 /* Start with me: the focus timer, dark like the app */
 .focus { text-align: center; margin: -16px; padding: 18px 16px 16px; border-radius: 22px; background: linear-gradient(180deg, #1E3A5A, #13263C); color: #fff; }
@@ -246,12 +232,7 @@ h1:focus, h2:focus { outline: none; }
 .won-bub { width: 90px; margin: 0 auto 4px; }
 .won b { display: block; font-size: 20px; font-weight: 800; }
 .won span { display: block; margin-top: 4px; font-size: 15px; color: var(--ink-2); }
-.won-get { display: flex; align-items: center; justify-content: center; margin-top: 14px; text-decoration: none; }
-.won-fine { display: block; margin-top: 8px; font-size: 12px; color: var(--ink-2); }
-.intt .won-get, .intt .won-fine { display: none; }
 
-.card.app.glow { animation: glow 1.6s ease 1; }
-@keyframes glow { 0%, 100% { box-shadow: 0 8px 28px rgba(31,58,82,.06); } 35% { box-shadow: 0 0 0 4px rgba(47,93,70,.35), 0 16px 40px -10px rgba(47,93,70,.45); } }
 
 /* Sticky App Store bar */
 .sticky {
@@ -275,6 +256,28 @@ h1:focus, h2:focus { outline: none; }
 .sheet-t { margin: 0 0 12px; font-size: 18px; font-weight: 800; }
 .sheet img { display: block; width: auto; max-width: 100%; margin: 0 auto; max-height: 56svh; object-fit: contain; border-radius: 18px; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
 .sheet-s { margin: 12px 0 14px; font-size: 15px; color: #D6E5F3; }
+
+/* The one app block on the result */
+.appsec { margin-top: 22px; padding: 18px 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 14px 36px -22px rgba(31,58,82,.45); }
+.apphead { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.apphead img { width: 56px; height: 56px; border-radius: 13px; border: 1px solid var(--line); flex: none; }
+.apphead b { display: block; font-size: 22px; font-weight: 800; line-height: 1.1; }
+.apphead span { display: block; margin-top: 2px; font-size: 15px; color: var(--ink-2); }
+.appsec h2 { margin: 16px 0 4px; font-size: 24px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+.appsec-sub { margin: 0 0 14px; font-size: 16px; color: var(--ink-2); }
+.appsec .phone { margin: 0 -4px; }
+.sayit { display: block; width: 62%; margin: 4px auto 0; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 14px 30px -18px rgba(31,58,82,.55); }
+.pitch { margin: 16px 2px 0; font-size: 16px; color: var(--ink); }
+.pitch:empty { display: none; }
+.appsec .badge { margin-top: 14px; }
+.facts { margin: 10px 0 0; text-align: center; font-size: 13px; color: var(--ink-2); }
+.badge.glow { animation: glow 1.6s ease 1; }
+@keyframes glow { 0%, 100% { box-shadow: none; transform: none; } 35% { box-shadow: 0 0 0 5px rgba(47,93,70,.3), 0 14px 30px -10px rgba(0,0,0,.45); transform: scale(1.02); } }
+
+.tricks h2, .sharecard h2 { margin: 0; font-size: 20px; }
+.sharecard { text-align: center; }
+.sharecard .share-row { margin-top: 12px; }
+.sharecard .share { background: #EEF3F8; box-shadow: none; }
 
 footer { margin-top: 28px; text-align: center; font-size: 13px; color: var(--ink-2); }
 footer a { color: var(--ink-2); }
