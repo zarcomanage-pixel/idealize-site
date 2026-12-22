@@ -296,3 +296,8 @@ footer a { color: var(--ink-2); }
 @media (min-width: 700px) {
   body { padding-top: 48px; }
 }
+
+/* Android: the app is on iPhone only for now, so the App Store button becomes the email list */
+.notify { display: none; margin-top: 14px; padding: 0 12px; font-size: 17px; white-space: nowrap; text-align: center; text-decoration: none; }
+.android .badge { display: none; }
+.android .notify { display: flex; }

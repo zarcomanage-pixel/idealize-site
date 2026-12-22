@@ -161,6 +161,13 @@
   var q = new URLSearchParams(location.search);
   var source = (q.get("src") || q.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "direct")).slice(0, 60);
 
+  // From the quiz on an Android phone: say what this list is for them.
+  if (/^quiz-android/.test(source)) {
+    page.querySelector("h1").textContent = "Be first when Idealize comes to Android.";
+    page.querySelector(".lead").textContent = "It's on iPhone for now. Leave your email and I'll write to you when the Android app is ready, plus small tricks for a busy, scattered, ADHD brain until then.";
+    document.getElementById("wl-done-text").textContent = "I'll write to you when the Android app is ready. One less thing to remember.";
+  }
+
   function say(text, err) { msg.textContent = text; msg.classList.toggle("err", !!err); }
   function done(again) {
     if (again) document.getElementById("wl-done-text").textContent = "You were already on it, so you're all set.";

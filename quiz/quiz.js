@@ -144,6 +144,9 @@
   var CT = src === "ig" ? "quiz-ig" : src === "tiktok" ? "quiz-tt" : src === "dm" ? "quiz-dm" : src === "mia" ? "quiz-mia" : src === "yt" ? "quiz-yt" : "quiz";
   STORE = STORE.replace("ct=quiz", "ct=" + CT);
   var tt = /musical_ly|BytedanceWebview|TikTok|Bytedance/i.test(navigator.userAgent || "");
+  var os = /Android/i.test(navigator.userAgent || "") ? "android" : /iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (/Mac/i.test(navigator.platform || "") && navigator.maxTouchPoints > 1) ? "ios" : "other";
+  var droid = os === "android";
+  var LIST = "/list/?src=quiz-android" + (src ? "-" + src : "");
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---- anonymous counts: same setup as the bio link pages (random id per visit, no person profile, no location lookup, no cookies)
@@ -151,7 +154,7 @@
   var LIVE = /(^|\.)idealizepalace\.com$/i.test(location.hostname);
   var id = "web-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
   function ev(name, extra) {
-    var p = { $process_person_profile: false, $geoip_disable: true, page: "quiz", ct: CT, src: src || "none", in_tiktok: tt, $current_url: location.origin + location.pathname };
+    var p = { $process_person_profile: false, $geoip_disable: true, page: "quiz", ct: CT, src: src || "none", in_tiktok: tt, os: os, $current_url: location.origin + location.pathname };
     for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) p[k] = extra[k];
     if (!LIVE) { (window.__quizEvents = window.__quizEvents || []).push({ event: name, properties: p }); return; } // local previews never send
     try {
@@ -176,7 +179,13 @@
     $("won-bub").innerHTML = window.Bubbles("eureka");
   }
   $("get").href = STORE;
-  $("sticky").href = STORE;
+  $("sticky").href = droid ? LIST : STORE;
+  $("notify").href = LIST;
+  if (droid) { // no Android app yet: offer the email list instead of a button they can't use
+    $("facts").textContent = "Idealize is on iPhone for now. Leave your email and you'll be the first to know.";
+    $("sticky-s").textContent = "Coming to Android";
+    $("sticky-e").textContent = "Tell me";
+  }
 
   function setURL(type) {
     var q = [];
@@ -500,8 +509,9 @@
     $("get").classList.remove("glow");
     $("sayit").hidden = hasList;
     if (hasList) {
-      $("appsec-h").textContent = "Here's your list in Idealize";
-      $("appsec-sub").textContent = "One thing first, with a tiny first step. The rest can wait.";
+      var back = via === "link" && mine; // reopened their own result later
+      $("appsec-h").textContent = back ? "Your list is still here" : "Here's your list in Idealize";
+      $("appsec-sub").textContent = back ? "Still in your head? Start with one thing. The rest can wait." : "One thing first, with a tiny first step. The rest can wait.";
       $("pitch").textContent = "In the app you don't tap anything. Hold the bubble, say what's on your mind, and Idealize sorts it like this.";
     } else {
       $("appsec-h").textContent = "Where Idealize comes in";
@@ -541,10 +551,10 @@
     s.setAttribute("aria-hidden", on ? "false" : "true");
     s.tabIndex = on ? 0 : -1;
   }
-  function updateSticky() { sticky(!screens.r.hidden && !tt && !seenTop && !seenBadge); }
+  function updateSticky() { sticky(!screens.r.hidden && (!tt || droid) && !seenTop && !seenBadge); }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { seenTop = es[0].isIntersecting; updateSticky(); }).observe($("rcard"));
-    new IntersectionObserver(function (es) { seenBadge = es[0].isIntersecting; updateSticky(); }).observe($("get"));
+    new IntersectionObserver(function (es) { seenBadge = es[0].isIntersecting; updateSticky(); }).observe($(droid ? "notify" : "get"));
   }
 
   // ---- share a link: native sheet where there is one, otherwise copy it
@@ -685,7 +695,8 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("sheet").hidden) { $("sheet").hidden = true; $("story").focus(); } });
 
   $("get").addEventListener("click", function () { ev("quiz_store_tap", { type: current, place: "card", things: list.length }); });
-  $("sticky").addEventListener("click", function () { ev("quiz_store_tap", { type: current, place: "sticky", things: list.length }); });
+  $("sticky").addEventListener("click", function () { ev(droid ? "quiz_list_tap" : "quiz_store_tap", { type: current, place: "sticky", things: list.length }); });
+  $("notify").addEventListener("click", function () { ev("quiz_list_tap", { type: current, place: "card", things: list.length }); });
   $("start").addEventListener("click", function () { start("start"); });
   $("again").addEventListener("click", function () { start(runs > 0 ? "retake" : "result"); });
   $("friend-start").addEventListener("click", function () { start("shared"); });

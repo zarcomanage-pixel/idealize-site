@@ -27,8 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/quiz/quiz.css?v=4">
-<script>if (/musical_ly|BytedanceWebview|TikTok|Bytedance/i.test(navigator.userAgent || "")) document.documentElement.classList.add("intt");</script>
+<link rel="stylesheet" href="/quiz/quiz.css?v=5">
+<script>(function (u, c) { if (/Android/i.test(u)) c.add("android"); else if (/musical_ly|BytedanceWebview|TikTok|Bytedance/i.test(u)) c.add("intt"); })(navigator.userAgent || "", document.documentElement.classList);</script>
 </head>
 <body>
 <div class="ptr">To download: tap ··· then Open in browser ↗</div>
@@ -160,7 +160,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c.02 2.5 2.2 3.33 2.23 3.34-.02.06-.35 1.19-1.15 2.36-.69 1.01-1.41 2.02-2.55 2.04-1.11.02-1.47-.66-2.75-.66-1.27 0-1.67.64-2.73.68-1.1.04-1.94-1.09-2.64-2.1-1.43-2.07-2.53-5.85-1.06-8.4.73-1.27 2.04-2.07 3.46-2.09 1.08-.02 2.1.73 2.76.73.66 0 1.9-.9 3.2-.77.55.02 2.08.22 3.06 1.66-.08.05-1.83 1.07-1.83 3.2ZM14.27 4.46c.58-.71.98-1.69.87-2.67-.84.03-1.86.56-2.46 1.27-.54.62-1.01 1.62-.88 2.58.94.07 1.89-.48 2.47-1.18Z"/></svg>
         <div><small>Download on the</small><strong>App Store</strong></div>
       </a>
-      <p class="facts">Free to download · 7-day free trial on the yearly plan</p>
+      <a class="btn notify" id="notify" href="/list/?src=quiz-android">Tell me when it's on Android</a>
+      <p class="facts" id="facts">Free to download · 7-day free trial on the yearly plan</p>
     </section>
 
     <div class="card tricks" id="tricks">
@@ -190,8 +191,8 @@
 
 <a class="sticky" id="sticky" href="https://apps.apple.com/app/apple-store/id6819672437?pt=129569890&amp;ct=quiz&amp;mt=8" aria-hidden="true" tabindex="-1">
   <img src="/assets/img/icon-192.png" alt="" width="40" height="40">
-  <span><b>Idealize</b><small>Free · 7-day trial on yearly</small></span>
-  <em>Get</em>
+  <span><b>Idealize</b><small id="sticky-s">Free · 7-day trial on yearly</small></span>
+  <em id="sticky-e">Get</em>
 </a>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" hidden>
@@ -204,6 +205,6 @@
 </div>
 
 <script src="/quiz/bubbles.js?v=1"></script>
-<script src="/quiz/quiz.js?v=4"></script>
+<script src="/quiz/quiz.js?v=5"></script>
 </body>
 </html>
