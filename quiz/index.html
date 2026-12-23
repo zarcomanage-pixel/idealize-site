@@ -27,8 +27,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/quiz/quiz.css?v=4">
-<script>if (/musical_ly|BytedanceWebview|TikTok|Bytedance/i.test(navigator.userAgent || "")) document.documentElement.classList.add("intt");</script>
+<link rel="stylesheet" href="/quiz/quiz.css?v=5">
+<script>
+// TikTok's own browser. Some versions don't name themselves, so from a TikTok bio link an iPhone web view that isn't Safari/Chrome counts too.
+(function (u, q) {
+  if (/musical_ly|trill|BytedanceWebview|TikTok|Bytedance/i.test(u) || (/[?&]src=(mia|tiktok)(&|$)/.test(q) && /iPhone|iPad|iPod/.test(u) && !/Safari\//.test(u))) document.documentElement.classList.add("intt");
+})(navigator.userAgent || "", location.search);
+</script>
 </head>
 <body>
 <div class="ptr">To download: tap ··· then Open in browser ↗</div>
@@ -190,8 +195,8 @@
 
 <a class="sticky" id="sticky" href="https://apps.apple.com/app/apple-store/id6819672437?pt=129569890&amp;ct=quiz&amp;mt=8" aria-hidden="true" tabindex="-1">
   <img src="/assets/img/icon-192.png" alt="" width="40" height="40">
-  <span><b>Idealize</b><small>Free · 7-day trial on yearly</small></span>
-  <em>Get</em>
+  <span><b id="sticky-b">Idealize</b><small id="sticky-s">Free · 7-day trial on yearly</small></span>
+  <em id="sticky-e">Get</em>
 </a>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" hidden>
@@ -204,6 +209,6 @@
 </div>
 
 <script src="/quiz/bubbles.js?v=1"></script>
-<script src="/quiz/quiz.js?v=4"></script>
+<script src="/quiz/quiz.js?v=5"></script>
 </body>
 </html>

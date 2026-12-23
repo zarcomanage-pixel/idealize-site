@@ -143,7 +143,11 @@
   // App Store campaign per source, so App Store Connect can tell Instagram bio, TikTok bio, Mia's link page and Comment QUIZ DMs apart.
   var CT = src === "ig" ? "quiz-ig" : src === "tiktok" ? "quiz-tt" : src === "dm" ? "quiz-dm" : src === "mia" ? "quiz-mia" : src === "yt" ? "quiz-yt" : "quiz";
   STORE = STORE.replace("ct=quiz", "ct=" + CT);
-  var tt = /musical_ly|BytedanceWebview|TikTok|Bytedance/i.test(navigator.userAgent || "");
+  var tt = document.documentElement.classList.contains("intt"); // set in the page head
+  // TikTok's "Open in browser" can reopen the bio link itself, which lands on the start screen. So outside TikTok, the start screen
+  // of a TikTok bio link offers the app straight away. Not on Android: there is no app there yet.
+  var fromBio = !tt && (src === "mia" || src === "tiktok") && !/Android/i.test(navigator.userAgent || "");
+  var reopened = false; // their own result, opened again (Open in browser): show the download bar without scrolling
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---- anonymous counts: same setup as the bio link pages (random id per visit, no person profile, no location lookup, no cookies)
@@ -200,7 +204,7 @@
       } else s.hidden = true;
     }
     root.classList.toggle("on-result", name === "r");
-    if (name !== "r") sticky(false);
+    updateSticky();
   }
 
   // ---- quiz flow
@@ -541,7 +545,14 @@
     s.setAttribute("aria-hidden", on ? "false" : "true");
     s.tabIndex = on ? 0 : -1;
   }
-  function updateSticky() { sticky(!screens.r.hidden && !tt && !seenTop && !seenBadge); }
+  function updateSticky() {
+    var onStart = fromBio && !screens.start.hidden;
+    $("sticky-b").textContent = onStart ? "Done the quiz?" : "Idealize";
+    $("sticky-s").textContent = onStart ? "Get the Idealize app" : "Free · 7-day trial on yearly";
+    root.classList.toggle("bar-start", onStart);
+    $("sticky-e").textContent = onStart ? "Download" : "Get";
+    sticky(onStart || (!screens.r.hidden && !tt && (reopened || !seenTop) && !seenBadge));
+  }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { seenTop = es[0].isIntersecting; updateSticky(); }).observe($("rcard"));
     new IntersectionObserver(function (es) { seenBadge = es[0].isIntersecting; updateSticky(); }).observe($("get"));
@@ -685,7 +696,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("sheet").hidden) { $("sheet").hidden = true; $("story").focus(); } });
 
   $("get").addEventListener("click", function () { ev("quiz_store_tap", { type: current, place: "card", things: list.length }); });
-  $("sticky").addEventListener("click", function () { ev("quiz_store_tap", { type: current, place: "sticky", things: list.length }); });
+  $("sticky").addEventListener("click", function () { ev("quiz_store_tap", { type: current, place: current ? "sticky" : "start", things: list.length }); });
   $("start").addEventListener("click", function () { start("start"); });
   $("again").addEventListener("click", function () { start(runs > 0 ? "retake" : "result"); });
   $("friend-start").addEventListener("click", function () { start("shared"); });
@@ -710,9 +721,11 @@
       });
     }
     ev("quiz_view", { landed: "result", type: r, things: list.length });
+    reopened = src !== "share";
     showResult(r, "link");
   } else {
     if (r) setURL(null);
     ev("quiz_view", { landed: "start" });
+    updateSticky();
   }
 })();
