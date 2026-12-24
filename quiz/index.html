@@ -27,16 +27,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/quiz/quiz.css?v=5">
+<link rel="stylesheet" href="/quiz/quiz.css?v=6">
 <script>
-// TikTok's own browser. Some versions don't name themselves, so from a TikTok bio link an iPhone web view that isn't Safari/Chrome counts too.
-(function (u, q) {
-  if (/musical_ly|trill|BytedanceWebview|TikTok|Bytedance/i.test(u) || (/[?&]src=(mia|tiktok)(&|$)/.test(q) && /iPhone|iPad|iPod/.test(u) && !/Safari\//.test(u))) document.documentElement.classList.add("intt");
-})(navigator.userAgent || "", location.search);
+// Phone type and TikTok's own browser. Some TikTok versions don't name themselves, so from a TikTok bio link an iPhone web view that isn't Safari/Chrome counts too.
+(function (u, q, c) {
+  if (/Android/i.test(u)) c.add("android");
+  if (/musical_ly|trill|BytedanceWebview|TikTok|Bytedance/i.test(u) || (/[?&]src=(mia|tiktok)(&|$)/.test(q) && /iPhone|iPad|iPod/.test(u) && !/Safari\//.test(u))) c.add("intt");
+})(navigator.userAgent || "", location.search, document.documentElement.classList);
 </script>
 </head>
 <body>
-<div class="ptr">To download: tap ··· then Open in browser ↗</div>
 <main>
 
   <section class="screen start" id="s-start" aria-labelledby="start-title">
@@ -106,9 +106,24 @@
       <p class="eyebrow" id="r-eyebrow">Your brain is</p>
       <h1 id="r-title" tabindex="-1"></h1>
       <p class="tagline" id="r-tag"></p>
-      <div class="mix" id="mix" hidden></div>
     </div>
 
+    <section class="getbox" id="getbox" aria-labelledby="getbox-h">
+      <h2 id="getbox-h">Get the app that sorts it for you</h2>
+      <ol class="steps" id="steps">
+        <li><span>Open the <b>App Store</b></span></li>
+        <li><span>Search</span>
+          <span class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><b>Idealize</b><button id="copy" type="button" aria-label="Copy the word Idealize">Copy</button></span></li>
+        <li><span>Find</span>
+          <span class="hit"><img src="/assets/img/icon-192.png" alt="" width="44" height="44"><span><b>Idealize</b><small>ADHD Brain Dump</small></span></span></li>
+      </ol>
+      <p class="sr" id="copy-live" role="status" aria-live="polite"></p>
+      <a class="open" id="open" href="https://apps.apple.com/app/apple-store/id6819672437?pt=129569890&amp;ct=quiz&amp;mt=8">Open App Store</a>
+      <p class="noandroid">It's on iPhone for now. Leave your email and you'll be the first to know when it's on Android.</p>
+      <a class="btn notify" id="notify-top" href="/list/?src=quiz-android">Tell me when it's on Android</a>
+    </section>
+
+    <div class="mix" id="mix" hidden></div>
     <p class="seen" id="r-seen"></p>
 
     <section class="appsec" id="appsec" aria-labelledby="appsec-h">
@@ -165,7 +180,9 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c.02 2.5 2.2 3.33 2.23 3.34-.02.06-.35 1.19-1.15 2.36-.69 1.01-1.41 2.02-2.55 2.04-1.11.02-1.47-.66-2.75-.66-1.27 0-1.67.64-2.73.68-1.1.04-1.94-1.09-2.64-2.1-1.43-2.07-2.53-5.85-1.06-8.4.73-1.27 2.04-2.07 3.46-2.09 1.08-.02 2.1.73 2.76.73.66 0 1.9-.9 3.2-.77.55.02 2.08.22 3.06 1.66-.08.05-1.83 1.07-1.83 3.2ZM14.27 4.46c.58-.71.98-1.69.87-2.67-.84.03-1.86.56-2.46 1.27-.54.62-1.01 1.62-.88 2.58.94.07 1.89-.48 2.47-1.18Z"/></svg>
         <div><small>Download on the</small><strong>App Store</strong></div>
       </a>
-      <p class="facts">Free to download · 7-day free trial on the yearly plan</p>
+      <p class="find">Search <b>Idealize</b> on the App Store</p>
+      <a class="btn notify" id="notify" href="/list/?src=quiz-android">Tell me when it's on Android</a>
+      <p class="facts" id="facts">Free to download · 7-day free trial on the yearly plan</p>
     </section>
 
     <div class="card tricks" id="tricks">
@@ -195,7 +212,7 @@
 
 <a class="sticky" id="sticky" href="https://apps.apple.com/app/apple-store/id6819672437?pt=129569890&amp;ct=quiz&amp;mt=8" aria-hidden="true" tabindex="-1">
   <img src="/assets/img/icon-192.png" alt="" width="40" height="40">
-  <span><b id="sticky-b">Idealize</b><small id="sticky-s">Free · 7-day trial on yearly</small></span>
+  <span><b id="sticky-b">Idealize</b><small id="sticky-s">Or search it on the App Store</small></span>
   <em id="sticky-e">Get</em>
 </a>
 
@@ -209,6 +226,6 @@
 </div>
 
 <script src="/quiz/bubbles.js?v=1"></script>
-<script src="/quiz/quiz.js?v=5"></script>
+<script src="/quiz/quiz.js?v=6"></script>
 </body>
 </html>

@@ -143,11 +143,13 @@
   // App Store campaign per source, so App Store Connect can tell Instagram bio, TikTok bio, Mia's link page and Comment QUIZ DMs apart.
   var CT = src === "ig" ? "quiz-ig" : src === "tiktok" ? "quiz-tt" : src === "dm" ? "quiz-dm" : src === "mia" ? "quiz-mia" : src === "yt" ? "quiz-yt" : "quiz";
   STORE = STORE.replace("ct=quiz", "ct=" + CT);
-  var tt = document.documentElement.classList.contains("intt"); // set in the page head
+  var root0 = document.documentElement.classList;
+  var tt = root0.contains("intt"), droid = root0.contains("android"); // both set in the page head
+  var os = droid ? "android" : /iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (/Mac/i.test(navigator.platform || "") && navigator.maxTouchPoints > 1) ? "ios" : "other";
+  var LIST = "/list/?src=quiz-android" + (src ? "-" + src : "");
   // TikTok's "Open in browser" can reopen the bio link itself, which lands on the start screen. So outside TikTok, the start screen
   // of a TikTok bio link offers the app straight away. Not on Android: there is no app there yet.
-  var fromBio = !tt && (src === "mia" || src === "tiktok") && !/Android/i.test(navigator.userAgent || "");
-  var reopened = false; // their own result, opened again (Open in browser): show the download bar without scrolling
+  var fromBio = !tt && (src === "mia" || src === "tiktok") && !droid;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---- anonymous counts: same setup as the bio link pages (random id per visit, no person profile, no location lookup, no cookies)
@@ -155,7 +157,7 @@
   var LIVE = /(^|\.)idealizepalace\.com$/i.test(location.hostname);
   var id = "web-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
   function ev(name, extra) {
-    var p = { $process_person_profile: false, $geoip_disable: true, page: "quiz", ct: CT, src: src || "none", in_tiktok: tt, $current_url: location.origin + location.pathname };
+    var p = { $process_person_profile: false, $geoip_disable: true, page: "quiz", ct: CT, src: src || "none", in_tiktok: tt, os: os, $current_url: location.origin + location.pathname };
     for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) p[k] = extra[k];
     if (!LIVE) { (window.__quizEvents = window.__quizEvents || []).push({ event: name, properties: p }); return; } // local previews never send
     try {
@@ -180,7 +182,14 @@
     $("won-bub").innerHTML = window.Bubbles("eureka");
   }
   $("get").href = STORE;
-  $("sticky").href = STORE;
+  $("sticky").href = droid ? LIST : STORE;
+  $("open").href = STORE;
+  $("notify").href = LIST;
+  $("notify-top").href = LIST;
+  if (droid) { // no Android app yet: offer the email list instead of a button they can't use
+    $("facts").textContent = "Idealize is on iPhone for now. Leave your email and you'll be the first to know.";
+    $("getbox-h").textContent = "There's an app that sorts it for you";
+  }
 
   function setURL(type) {
     var q = [];
@@ -496,6 +505,7 @@
     $("r-title").textContent = T.name;
     $("r-tag").textContent = T.tag;
     $("r-seen").textContent = T.seen;
+    $("getbox").hidden = shared; // a friend's result: the quiz comes first
     drawMix(mine ? mixCounts : null);
     drawDemo(type);
 
@@ -504,8 +514,9 @@
     $("get").classList.remove("glow");
     $("sayit").hidden = hasList;
     if (hasList) {
-      $("appsec-h").textContent = "Here's your list in Idealize";
-      $("appsec-sub").textContent = "One thing first, with a tiny first step. The rest can wait.";
+      var back = via === "link" && mine; // reopened their own result later
+      $("appsec-h").textContent = back ? "Your list is still here" : "Here's your list in Idealize";
+      $("appsec-sub").textContent = back ? "Still in your head? Start with one thing. The rest can wait." : "One thing first, with a tiny first step. The rest can wait.";
       $("pitch").textContent = "In the app you don't tap anything. Hold the bubble, say what's on your mind, and Idealize sorts it like this.";
     } else {
       $("appsec-h").textContent = "Where Idealize comes in";
@@ -538,7 +549,7 @@
   }
 
   // ---- sticky App Store bar: shows on the result once the main button is out of view
-  var seenTop = true, seenBadge = false;
+  var seenTop = true, seenBox = false, seenBadge = false;
   function sticky(on) {
     var s = $("sticky");
     s.classList.toggle("on", !!on);
@@ -548,14 +559,15 @@
   function updateSticky() {
     var onStart = fromBio && !screens.start.hidden;
     $("sticky-b").textContent = onStart ? "Done the quiz?" : "Idealize";
-    $("sticky-s").textContent = onStart ? "Get the Idealize app" : "Free · 7-day trial on yearly";
+    $("sticky-s").textContent = droid ? "Coming to Android" : onStart ? "Search Idealize on the App Store" : "Or search it on the App Store";
     root.classList.toggle("bar-start", onStart);
-    $("sticky-e").textContent = onStart ? "Download" : "Get";
-    sticky(onStart || (!screens.r.hidden && !tt && (reopened || !seenTop) && !seenBadge));
+    $("sticky-e").textContent = droid ? "Tell me" : "Get";
+    sticky(onStart || (!screens.r.hidden && (!tt || droid) && !seenTop && !seenBox && !seenBadge));
   }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { seenTop = es[0].isIntersecting; updateSticky(); }).observe($("rcard"));
-    new IntersectionObserver(function (es) { seenBadge = es[0].isIntersecting; updateSticky(); }).observe($("get"));
+    new IntersectionObserver(function (es) { seenBox = es[0].isIntersecting; updateSticky(); }).observe($("getbox"));
+    new IntersectionObserver(function (es) { seenBadge = es[0].isIntersecting; updateSticky(); }).observe($(droid ? "notify" : "get"));
   }
 
   // ---- share a link: native sheet where there is one, otherwise copy it
@@ -563,20 +575,21 @@
   function copied(ok) {
     $("status").textContent = ok ? "Link copied. Paste it anywhere." : "Couldn't copy. The link is idealizepalace.com/quiz";
   }
-  function legacyCopy(text) {
+  function legacyCopy(text, cb) {
     var ta = document.createElement("textarea");
     ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
     var ok = false;
     try { ok = document.execCommand("copy"); } catch (e) {}
     document.body.removeChild(ta);
-    copied(ok);
+    cb(ok);
   }
-  function copyLink(text) {
+  function copyText(text, cb) {
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () { copied(true); }, function () { legacyCopy(text); });
-    } else legacyCopy(text);
+      navigator.clipboard.writeText(text).then(function () { cb(true); }, function () { legacyCopy(text, cb); });
+    } else legacyCopy(text, cb);
   }
+  function copyLink(text) { copyText(text, copied); }
   $("share").addEventListener("click", function () {
     var t = current, T = TYPES[t], url = shareLink(t);
     var data = { title: T.name, text: T.share + " " + ASK, url: url };
@@ -696,7 +709,21 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("sheet").hidden) { $("sheet").hidden = true; $("story").focus(); } });
 
   $("get").addEventListener("click", function () { ev("quiz_store_tap", { type: current, place: "card", things: list.length }); });
-  $("sticky").addEventListener("click", function () { ev("quiz_store_tap", { type: current, place: current ? "sticky" : "start", things: list.length }); });
+  $("open").addEventListener("click", function () { ev("quiz_store_tap", { type: current, place: "top", things: list.length }); });
+  $("sticky").addEventListener("click", function () { ev(droid ? "quiz_list_tap" : "quiz_store_tap", { type: current, place: current ? "sticky" : "start", things: list.length }); });
+  $("notify").addEventListener("click", function () { ev("quiz_list_tap", { type: current, place: "card", things: list.length }); });
+  $("notify-top").addEventListener("click", function () { ev("quiz_list_tap", { type: current, place: "top", things: list.length }); });
+  // Copy the app's name, ready to paste into the App Store search
+  var copyT = null;
+  $("copy").addEventListener("click", function () {
+    ev("quiz_copy_tap", { type: current });
+    copyText("Idealize", function (ok) {
+      $("copy").textContent = ok ? "Copied" : "Copy";
+      $("copy-live").textContent = ok ? "Copied. Paste it in the App Store search." : "Couldn't copy. Search Idealize on the App Store.";
+      clearTimeout(copyT);
+      copyT = setTimeout(function () { $("copy").textContent = "Copy"; }, 2500);
+    });
+  });
   $("start").addEventListener("click", function () { start("start"); });
   $("again").addEventListener("click", function () { start(runs > 0 ? "retake" : "result"); });
   $("friend-start").addEventListener("click", function () { start("shared"); });
@@ -721,7 +748,6 @@
       });
     }
     ev("quiz_view", { landed: "result", type: r, things: list.length });
-    reopened = src !== "share";
     showResult(r, "link");
   } else {
     if (r) setURL(null);
